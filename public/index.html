@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьное расписание - SQLite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏫 Система управления школьным расписанием</h1>
+
+        <!-- Статистика -->
+        <div class="section">
+            <h2>📊 Статистика</h2>
+            <div id="stats" class="stats-grid">
+                <div class="loading">Загрузка статистики...</div>
+            </div>
+        </div>
+
+        <!-- Секция конвертации Excel в CSV -->
+        <div class="section">
+            <h2>📤 Конвертация Excel в CSV</h2>
+            <form class="upload-form" id="convertExcelForm">
+                <div class="form-group">
+                    <label for="mondayDate">Дата понедельника недели:</label>
+                    <input type="date" id="mondayDate" name="mondayDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="excelFileInput">Excel файл расписания:</label>
+                    <input type="file" id="excelFileInput" accept=".xlsx,.xls" required>
+                </div>
+                <button type="submit">Конвертировать в CSV</button>
+            </form>
+            <div id="convertMessage"></div>
+            <div id="conversionResult" class="conversion-result" style="display: none;">
+                <h3>📁 Результаты конвертации:</h3>
+                <div id="convertedFilesList"></div>
+                <button id="downloadCsvBtn" class="download-btn">📥 Скачать все CSV файлы</button>
+            </div>
+        </div>
+
+        <!-- Секция загрузки CSV в базу -->
+        <div class="section">
+            <h2>📥 Загрузка CSV в базу данных</h2>
+            <form class="upload-form" id="uploadCsvForm">
+                <div class="form-group">
+                    <label for="csvFileInput">CSV файл расписания:</label>
+                    <input type="file" id="csvFileInput" accept=".csv" required>
+                </div>
+                <button type="submit">Загрузить и предпросмотр</button>
+            </form>
+            <div id="uploadCsvMessage"></div>
+            <div id="csvPreview" class="csv-preview" style="display: none;">
+                <h3>👁️ Предпросмотр данных:</h3>
+                <div id="fileInfo"></div>
+                <div id="previewTable"></div>
+                <div class="preview-actions">
+                    <button id="confirmUploadBtn" class="confirm-btn">✅ Подтвердить загрузку</button>
+                    <button id="cancelUploadBtn" class="cancel-btn">❌ Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция списка недель -->
+        <div class="section">
+            <h2>📅 Загруженные недели</h2>
+            <div id="weeksList" class="weeks-list">
+                <div class="loading">Загрузка списка недель...</div>
+            </div>
+        </div>
+
+        <!-- Секция фильтрации и отображения -->
+        <div class="section">
+            <h2>🔍 Просмотр расписания</h2>
+            <div class="filters">
+                <select id="filterWeek">
+                    <option value="">Выберите неделю</option>
+                </select>
+                <select id="filterDay">
+                    <option value="">Все дни</option>
+                </select>
+                <select id="filterClass">
+                    <option value="">Все классы</option>
+                </select>
+                <select id="filterTeacher">
+                    <option value="">Все преподаватели</option>
+                </select>
+                <select id="filterSubject">
+                    <option value="">Все предметы</option>
+                </select>
+                <button onclick="scheduleViewer.loadSchedule()">Показать расписание</button>
+                <button onclick="scheduleViewer.clearFilters()">Сбросить</button>
+            </div>
+            <div id="scheduleData">
+                <div class="loading">Выберите неделю для просмотра расписания</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
